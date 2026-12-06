@@ -1,10 +1,10 @@
 import { ArrowUp } from 'lucide-react'
-import { NAV_LINKS } from '../../data/gymData'
+import { BRAND_CONFIG, NAV_LINKS } from '../../data/gymData'
 import './Footer.css'
 
 /**
- * Footer with quick section navigation and explicit independent-concept
- * disclosure (no fabricated phone numbers, emails, or official claims).
+ * Footer with quick section navigation, centralized brand identity,
+ * and explicit template/placeholder disclosure.
  */
 export function Footer() {
   return (
@@ -12,16 +12,11 @@ export function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <div className="footer__wordmark">
-            FITLIFE <span className="footer__accent">GYM</span> GUNTUR
+            {BRAND_CONFIG.nameLead}{' '}
+            <span className="footer__accent">{BRAND_CONFIG.nameAccent}</span>
           </div>
-          <p className="footer__desc">
-            Independent web design concept demo showcasing a dark athletic UI,
-            modular sections, and sample fitness content. Not an official
-            website or affiliated business portal.
-          </p>
-          <span className="footer__badge">
-            Concept Demo • Sample Placeholders Only
-          </span>
+          <p className="footer__desc">{BRAND_CONFIG.footerSummary}</p>
+          <span className="footer__badge">{BRAND_CONFIG.demoBadge}</span>
         </div>
 
         <div className="footer__col">
@@ -38,18 +33,18 @@ export function Footer() {
         </div>
 
         <div className="footer__col">
-          <h3 className="footer__heading">Demo Notice</h3>
+          <h3 className="footer__heading">Template Notes</h3>
           <ul className="footer__notes">
-            <li>No fabricated testimonials or member reviews.</li>
-            <li>No unverified membership prices or fee claims.</li>
-            <li>No invented street addresses, phones, or emails.</li>
+            <li>Configure brand, plans, and trainers in src/data/gymData.js.</li>
+            <li>Sample content only — replace with verified club details.</li>
+            <li>Frontend-only enquiry form until a backend is connected.</li>
           </ul>
         </div>
       </div>
 
       <div className="container footer__bottom">
         <p className="footer__copyright">
-          Fitlife Gym Guntur Concept Demo • Built with React &amp; Vite
+          {BRAND_CONFIG.fullName} • {BRAND_CONFIG.copyrightNote}
         </p>
         <a className="footer__top-btn" href="#home" aria-label="Back to top">
           Back to top

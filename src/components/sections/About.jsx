@@ -41,10 +41,11 @@ export function About() {
               alt={ABOUT_DATA.imageAlt}
               className="about__image"
               loading="lazy"
+              decoding="async"
             />
             <div className="about__media-tag">
               <Layers size={14} aria-hidden="true" />
-              Concept Floor Visualization
+              {ABOUT_DATA.mediaTag}
             </div>
           </div>
 

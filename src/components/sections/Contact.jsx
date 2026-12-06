@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import { AlertCircle, CheckCircle2, Clock, MapPin, PhoneCall, Send } from 'lucide-react'
-import { CONTACT_PLACEHOLDERS, MEMBERSHIP_DATA } from '../../data/gymData'
+import {
+  BRAND_CONFIG,
+  CONTACT_INFO,
+  MEMBERSHIP_DATA,
+  PROGRAMS_DATA,
+} from '../../data/gymData'
 import { Button } from '../common/Button'
 import { SectionHeader } from '../common/SectionHeader'
 import './Contact.css'
@@ -12,15 +17,18 @@ const ICON_MAP = {
 }
 
 /**
- * Contact section featuring clearly marked placeholder business info
- * (no invented addresses/phone numbers/emails) and a validated frontend-only
- * enquiry demo form that explicitly states no backend delivery occurs.
+ * Contact section featuring configurable placeholder club details
+ * and a validated frontend-only enquiry form that explicitly states
+ * no backend is connected until wired to an endpoint.
  */
 export function Contact({ selectedPlan = '' }) {
+  const defaultGoal = PROGRAMS_DATA[0]?.title || 'Strength & Conditioning'
+  const defaultTier = MEMBERSHIP_DATA[1]?.name || 'Performance'
+
   const [formState, setFormState] = useState({
     name: '',
-    goal: 'Strength & Hypertrophy',
-    tier: selectedPlan || MEMBERSHIP_DATA[1].name,
+    goal: defaultGoal,
+    tier: selectedPlan || defaultTier,
     message: '',
   })
   const [submitted, setSubmitted] = useState(false)
@@ -78,8 +86,8 @@ export function Contact({ selectedPlan = '' }) {
     setErrors({})
     setFormState({
       name: '',
-      goal: 'Strength & Hypertrophy',
-      tier: MEMBERSHIP_DATA[1].name,
+      goal: defaultGoal,
+      tier: defaultTier,
       message: '',
     })
   }
@@ -89,14 +97,14 @@ export function Contact({ selectedPlan = '' }) {
       <div className="container contact__layout">
         <div className="contact__info">
           <SectionHeader
-            eyebrow="06 / Contact • Placeholders"
+            eyebrow="06 / Contact • Editable Placeholders"
             title="Start a"
             accentWord="Conversation"
-            description="Independent concept demo only. All contact items below are placeholders—no phone numbers, email addresses, or business details are invented."
+            description="All location and contact fields below are editable placeholders in src/data/gymData.js—replace them with verified studio details before going live."
           />
 
           <div className="contact__cards">
-            {CONTACT_PLACEHOLDERS.map((item) => {
+            {CONTACT_INFO.map((item) => {
               const Icon = ICON_MAP[item.icon] || MapPin
               return (
                 <div key={item.label} className="contact__card">
@@ -116,29 +124,30 @@ export function Contact({ selectedPlan = '' }) {
 
         <div id="contact-form-panel" className="contact__form-wrap">
           <div className="contact__form-header">
-            <span className="contact__demo-pill">Frontend Demo Only • No Backend</span>
-            <h3 className="contact__form-title">Sample Enquiry Form</h3>
+            <span className="contact__demo-pill">Frontend Demo • No Backend Connected</span>
+            <h3 className="contact__form-title">Membership &amp; Training Enquiry</h3>
             <p className="contact__form-sub">
-              Validates locally in your browser. There is no backend server—enquiries
-              submitted here are for UI demonstration only and are not sent or
-              delivered to Fitlife Gym Guntur.
+              This form validates inputs locally in the browser. No backend
+              service is connected yet—enquiries are not transmitted or delivered
+              until wired to your server or form provider.
             </p>
           </div>
 
           {submitted ? (
             <div className="contact__success" role="status" aria-live="polite">
               <CheckCircle2 size={36} className="contact__success-icon" />
-              <h4>Validation Passed (Frontend Demo Only)</h4>
+              <h4>Form Validated (Frontend Demo Preview)</h4>
               <p>
-                Thank you, <strong>{formState.name.trim()}</strong>. Your sample
-                enquiry for <strong>{formState.tier}</strong> ({formState.goal})
-                passed local form validation.
+                Thank you, <strong>{formState.name.trim()}</strong>. Your enquiry
+                preview for <strong>{formState.tier}</strong> ({formState.goal})
+                passed local validation.
               </p>
               <p className="contact__success-note">
-                <strong>Important:</strong> Because this site is a static frontend
-                demo without a backend, this enquiry was <strong>not delivered</strong>{' '}
-                to the gym. Please contact Fitlife Gym Guntur through their official
-                channels for real enquiries.
+                <strong>Demo Status:</strong> No backend is connected to{' '}
+                {BRAND_CONFIG.fullName} yet, so this enquiry was{' '}
+                <strong>not transmitted or delivered</strong>. Connect a form
+                endpoint in <code>src/components/sections/Contact.jsx</code> before
+                production use.
               </p>
               <Button variant="outline" size="sm" onClick={handleReset}>
                 Reset Demo Form
@@ -171,30 +180,23 @@ export function Contact({ selectedPlan = '' }) {
 
               <div className="contact__row">
                 <div className="contact__field">
-                  <label htmlFor="contact-goal">Training Focus</label>
+                  <label htmlFor="contact-goal">Program Interest</label>
                   <select
                     id="contact-goal"
                     name="goal"
                     value={formState.goal}
                     onChange={handleChange}
                   >
-                    <option value="Strength & Hypertrophy">
-                      Strength &amp; Hypertrophy
-                    </option>
-                    <option value="Metabolic Conditioning">
-                      Metabolic Conditioning
-                    </option>
-                    <option value="Functional Movement">
-                      Functional Movement
-                    </option>
-                    <option value="Mobility & Recovery Flow">
-                      Mobility &amp; Recovery Flow
-                    </option>
+                    {PROGRAMS_DATA.map((program) => (
+                      <option key={program.id} value={program.title}>
+                        {program.title}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
                 <div className="contact__field">
-                  <label htmlFor="contact-tier">Sample Tier Interest</label>
+                  <label htmlFor="contact-tier">Membership Plan</label>
                   <select
                     id="contact-tier"
                     name="tier"
@@ -218,7 +220,7 @@ export function Contact({ selectedPlan = '' }) {
                   id="contact-message"
                   name="message"
                   rows={4}
-                  placeholder="Enter a sample question about timings, beginner orientation, or coaching..."
+                  placeholder="Ask about training programs, coaching availability, or membership options..."
                   value={formState.message}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.message)}
@@ -240,7 +242,7 @@ export function Contact({ selectedPlan = '' }) {
               </div>
 
               <Button type="submit" variant="primary" size="lg">
-                Test Form Validation (Demo)
+                Preview Enquiry Submission
                 <Send size={16} aria-hidden="true" />
               </Button>
             </form>

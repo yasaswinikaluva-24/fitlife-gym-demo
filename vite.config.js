@@ -8,4 +8,15 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('three') || id.includes('@react-three')) {
+            return 'three-vendor'
+          }
+        },
+      },
+    },
+  },
 })

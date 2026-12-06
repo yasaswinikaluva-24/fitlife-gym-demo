@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { DemoBanner } from './components/common/DemoBanner'
+import { Reveal } from './components/common/Reveal'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
 import { Hero } from './components/sections/Hero'
@@ -12,7 +13,7 @@ import { Contact } from './components/sections/Contact'
 import './App.css'
 
 /**
- * Root application assembling the Fitlife Gym Guntur concept demo homepage.
+ * Root application assembling the reusable gym website template sections.
  */
 function App() {
   const [selectedPlan, setSelectedPlan] = useState('')
@@ -23,12 +24,24 @@ function App() {
       <Navbar />
       <main className="app-main">
         <Hero />
-        <About />
-        <Programs />
-        <Trainers />
-        <MembershipPlans onSelectPlan={setSelectedPlan} />
-        <Gallery />
-        <Contact selectedPlan={selectedPlan} />
+        <Reveal>
+          <About />
+        </Reveal>
+        <Reveal>
+          <Programs />
+        </Reveal>
+        <Reveal>
+          <Trainers />
+        </Reveal>
+        <Reveal>
+          <MembershipPlans onSelectPlan={setSelectedPlan} />
+        </Reveal>
+        <Reveal>
+          <Gallery />
+        </Reveal>
+        <Reveal>
+          <Contact selectedPlan={selectedPlan} />
+        </Reveal>
       </main>
       <Footer />
     </div>

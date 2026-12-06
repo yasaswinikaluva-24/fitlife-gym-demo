@@ -1,22 +1,21 @@
 import { Info } from 'lucide-react'
+import { BRAND_CONFIG } from '../../data/gymData'
 import './DemoBanner.css'
 
 /**
- * Subtle disclosure bar making clear this site is an independent concept demo
- * with placeholder sample content rather than an official gym website.
+ * Disclosure bar indicating this site is a configurable gym website template
+ * using sample placeholder content until customized with verified club details.
  */
 export function DemoBanner() {
   return (
-    <div className="demo-banner" role="note" aria-label="Concept demo notice">
+    <div className="demo-banner" role="note" aria-label="Template demo notice">
       <div className="container demo-banner__inner">
         <span className="demo-banner__badge">
           <Info size={14} aria-hidden="true" />
-          Concept Demo
+          {BRAND_CONFIG.demoBadge}
         </span>
         <p className="demo-banner__text">
-          Independent design showcase for <strong>Fitlife Gym Guntur</strong> —
-          sample layout &amp; placeholder content only, not an official business
-          website.
+          <strong>{BRAND_CONFIG.fullName}</strong> — {BRAND_CONFIG.demoNotice}
         </p>
       </div>
     </div>

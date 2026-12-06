@@ -1,18 +1,19 @@
-import { Activity, Dumbbell, Flame, HeartPulse } from 'lucide-react'
+import { Dumbbell, Flame, HeartPulse, UserCheck, Users } from 'lucide-react'
 import { PROGRAMS_DATA } from '../../data/gymData'
 import { SectionHeader } from '../common/SectionHeader'
 import './Programs.css'
 
 const ICON_MAP = {
   Dumbbell,
+  UserCheck,
   Flame,
-  Activity,
   HeartPulse,
+  Users,
 }
 
 /**
- * Fitness Programs section showcasing sample training tracks,
- * intensity levels, and focus pillars.
+ * Fitness Programs section showcasing configurable training tracks
+ * across strength, personal coaching, HIIT, cardio, and group fitness.
  */
 export function Programs() {
   return (
@@ -20,9 +21,9 @@ export function Programs() {
       <div className="container">
         <SectionHeader
           eyebrow="02 / Fitness Programs"
-          title="Structured Tracks for"
-          accentWord="Every Goal"
-          description="Sample training tracks illustrating how strength, conditioning, functional movement, and recovery can be organized across the week."
+          title="Training Tracks Built to"
+          accentWord="Move You Forward"
+          description="Configurable sample programs covering strength, personal coaching, functional HIIT, endurance cardio, and group training."
         />
 
         <div className="programs__grid">

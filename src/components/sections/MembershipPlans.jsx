@@ -5,15 +5,17 @@ import { SectionHeader } from '../common/SectionHeader'
 import './MembershipPlans.css'
 
 /**
- * Membership Plans section presenting sample tier structures without
- * unverified prices. Selecting a tier pre-fills the Contact inquiry form.
+ * Membership Plans section presenting editable Starter, Performance, and Elite
+ * placeholder tiers without invented prices or guarantees.
  */
 export function MembershipPlans({ onSelectPlan }) {
   const handleSelect = (planName) => {
     if (onSelectPlan) {
       onSelectPlan(planName)
     }
-    const contactEl = document.getElementById('contact-form-panel') || document.getElementById('contact')
+    const contactEl =
+      document.getElementById('contact-form-panel') ||
+      document.getElementById('contact')
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
@@ -23,10 +25,10 @@ export function MembershipPlans({ onSelectPlan }) {
     <section id="membership" className="section">
       <div className="container">
         <SectionHeader
-          eyebrow="04 / Membership • Illustrative Only"
-          title="Illustrative Sample"
-          accentWord="Access Tiers"
-          description="Illustrative plan outlines for concept demonstration only—no prices, discounts, or verified benefits are invented. Confirm official plans directly at the club."
+          eyebrow="04 / Membership • Editable Placeholders"
+          title="Flexible Membership"
+          accentWord="Templates"
+          description="Sample Starter, Performance, and Elite tier outlines configured in src/data/gymData.js. No prices or business guarantees are invented—customize with verified rates before launch."
         />
 
         <div className="plans__grid">
@@ -38,17 +40,17 @@ export function MembershipPlans({ onSelectPlan }) {
               <div className="plan-card__top">
                 <span className="plan-card__tier">{plan.tier}</span>
                 {plan.featured && (
-                  <span className="plan-card__popular">Illustrative Tier</span>
+                  <span className="plan-card__popular">Featured Tier</span>
                 )}
               </div>
 
               <h3 className="plan-card__name">{plan.name}</h3>
 
               <div className="plan-card__price-box">
-                <span className="plan-card__price-status">{plan.priceStatus}</span>
-                <span className="plan-card__price-note">
-                  Illustrative sample — no prices or discounts listed
+                <span className="plan-card__price-status">
+                  {plan.pricePlaceholder}
                 </span>
+                <span className="plan-card__price-note">{plan.priceNote}</span>
               </div>
 
               <p className="plan-card__summary">{plan.summary}</p>
@@ -79,9 +81,9 @@ export function MembershipPlans({ onSelectPlan }) {
         <p className="plans__disclaimer">
           <Info size={16} aria-hidden="true" />
           <span>
-            Disclaimer: Tier names and inclusions above are temporary sample
-            content for UI preview only. Contact the gym directly for verified
-            pricing and policies.
+            Template Notice: Membership names, features, and pricing labels are
+            editable placeholders in <code>src/data/gymData.js</code>. Replace with
+            official club pricing and terms before publishing.
           </span>
         </p>
       </div>

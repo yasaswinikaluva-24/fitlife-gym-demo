@@ -34,10 +34,10 @@ export function Gallery() {
       <div className="container">
         <div className="gallery__header-row">
           <SectionHeader
-            eyebrow="05 / Facility Gallery"
+            eyebrow="05 / Training Gallery"
             title="Inside the"
-            accentWord="Concept Space"
-            description="Illustrative dark-athletic studio visuals representing strength, turf conditioning, and cardio bays."
+            accentWord="Training Floor"
+            description="Editorial photography highlighting strength zones, 1-on-1 coaching, cardio endurance, and group conditioning."
           />
 
           <div
@@ -86,9 +86,10 @@ export function Gallery() {
               >
                 <img
                   src={item.image}
-                  alt={item.title}
+                  alt={item.alt || item.title}
                   className="gallery__img"
                   loading="lazy"
+                  decoding="async"
                 />
                 <span className="gallery__zoom" aria-hidden="true">
                   <Maximize2 size={16} />
@@ -126,7 +127,7 @@ export function Gallery() {
             </button>
             <img
               src={selectedItem.image}
-              alt={selectedItem.title}
+              alt={selectedItem.alt || selectedItem.title}
               className="gallery__lightbox-img"
             />
             <div className="gallery__lightbox-meta">

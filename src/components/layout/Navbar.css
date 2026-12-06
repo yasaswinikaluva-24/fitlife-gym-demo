@@ -145,8 +145,9 @@
   top: 100%;
   left: 0;
   right: 0;
-  background-color: rgba(11, 13, 15, 0.98);
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: #0b0d0f;
+  border-bottom: 1px solid var(--border-medium);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.75);
   padding: 1.25rem 1.5rem 1.75rem;
   display: none;
   flex-direction: column;

@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { NAV_LINKS } from '../../data/gymData'
+import { BRAND_CONFIG, NAV_LINKS } from '../../data/gymData'
 import { Button } from '../common/Button'
 import './Navbar.css'
 
 /**
  * Sticky responsive navigation bar with scroll-aware glass backdrop,
- * section links, and mobile drawer toggle.
+ * configurable brand identity, section links, and mobile drawer toggle.
  */
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -42,7 +42,7 @@ export function Navbar() {
         <a
           href="#home"
           className="navbar__brand"
-          aria-label="Fitlife Gym Guntur Concept Demo Home"
+          aria-label={`${BRAND_CONFIG.fullName} Home`}
           onClick={handleLinkClick}
         >
           <span className="navbar__logo" aria-hidden="true">
@@ -66,9 +66,12 @@ export function Navbar() {
           </span>
           <span className="navbar__brand-text">
             <span className="navbar__brand-name">
-              FITLIFE <span className="navbar__brand-accent">GYM</span>
+              {BRAND_CONFIG.nameLead}{' '}
+              <span className="navbar__brand-accent">
+                {BRAND_CONFIG.nameAccent}
+              </span>
             </span>
-            <span className="navbar__brand-sub">GUNTUR • CONCEPT</span>
+            <span className="navbar__brand-sub">{BRAND_CONFIG.tagline}</span>
           </span>
         </a>
 
@@ -86,7 +89,7 @@ export function Navbar() {
 
         <div className="navbar__actions">
           <Button href="#contact" variant="primary" size="sm">
-            Demo Inquiry
+            {BRAND_CONFIG.navCtaLabel}
             <ArrowUpRight size={16} aria-hidden="true" />
           </Button>
           <button
@@ -128,7 +131,7 @@ export function Navbar() {
             size="md"
             onClick={handleLinkClick}
           >
-            Send Demo Inquiry
+            {BRAND_CONFIG.navCtaLabel}
             <ArrowUpRight size={16} aria-hidden="true" />
           </Button>
         </div>

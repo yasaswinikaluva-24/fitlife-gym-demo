@@ -1,7 +1,29 @@
-import heroGymImg from '../assets/images/hero-gym.jpg'
-import aboutTurfImg from '../assets/images/about-turf.jpg'
-import galleryStrengthImg from '../assets/images/gallery-strength.jpg'
-import galleryCardioImg from '../assets/images/gallery-cardio.jpg'
+import heroAthleteImg from '../assets/images/hero-athlete.webp'
+import aboutCoachingImg from '../assets/images/about-coaching.webp'
+import galleryGroupImg from '../assets/images/gallery-group.webp'
+import galleryCardioAthleteImg from '../assets/images/gallery-cardio-athlete.webp'
+import trainer1Img from '../assets/images/trainer-1.webp'
+import trainer2Img from '../assets/images/trainer-2.webp'
+import trainer3Img from '../assets/images/trainer-3.webp'
+
+/**
+ * Central gym template configuration.
+ * Edit this file to rebrand the template, update contact placeholders,
+ * customize programs, trainer profiles, membership tiers, and gallery media.
+ */
+export const BRAND_CONFIG = {
+  nameLead: 'ELEVATE',
+  nameAccent: 'FITNESS',
+  fullName: 'ELEVATE FITNESS',
+  tagline: 'MODERN GYM TEMPLATE',
+  demoBadge: 'Template Demo',
+  demoNotice:
+    'Configurable gym website template with sample placeholder content. Replace with verified studio details before publishing.',
+  navCtaLabel: 'Enquire Now',
+  footerSummary:
+    'A modern, dark-themed gym website template built with React and Vite. Easily rebrand and configure all studio content from src/data/gymData.js.',
+  copyrightNote: 'Gym Website Template • Built with React & Vite',
+}
 
 export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
@@ -13,252 +35,318 @@ export const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ]
 
+export const HERO_3D_CONFIG = {
+  /**
+   * Place an optimized rigged GLB/GLTF fitness athlete model at public/models/athlete.glb
+   * to automatically replace the editorial placeholder with the interactive 3D character.
+   */
+  modelUrl: '/models/athlete.glb',
+  placeholderImage: heroAthleteImg,
+  placeholderAlt:
+    'Photorealistic athlete placeholder inside dark studio lighting until a rigged 3D GLB model is provided',
+  placeholderNotice:
+    'Interactive 3D Strength Rig • Add public/models/athlete.glb for 3D Avatar',
+  animationStates: [
+    { id: 'idle', label: 'Ready Rest', clipNames: ['Idle', 'idle', 'Breathing'] },
+    { id: 'posture', label: 'Set Stance', clipNames: ['Posture', 'Stand', 'Ready'] },
+    { id: 'workout', label: 'Controlled Lift', clipNames: ['Curl', 'Lift', 'Workout', 'Exercise'] },
+  ],
+  cameraPresets: [
+    { id: 'threeQuarter', label: '3/4 View', position: [1.85, 1.05, 3.35] },
+    { id: 'front', label: 'Front', position: [0, 0.92, 3.65] },
+    { id: 'profile', label: 'Side Rim', position: [-2.65, 1.0, 2.35] },
+  ],
+}
+
 export const HERO_DATA = {
-  badge: 'Independent Concept Demo • Guntur',
-  headlineLead: 'Built for Strength.',
-  headlineAccent: 'Engineered for Progress.',
+  badge: 'Strength • Conditioning • Lifestyle',
+  headlineLead: 'TRAIN STRONG.',
+  headlineAccent: 'LIVE BETTER.',
   subtitle:
-    'A modern strength, turf conditioning, and mobility concept designed for Fitlife Gym Guntur.',
-  image: heroGymImg,
+    'Build strength, improve endurance and create a healthier lifestyle with training that moves you forward.',
+  primaryCta: {
+    label: 'Explore Memberships',
+    href: '#membership',
+  },
+  secondaryCta: {
+    label: 'Explore Programs',
+    href: '#programs',
+  },
+  image: heroAthleteImg,
   imageAlt:
-    'Dark luxury strength training floor with black power racks and neon lime architectural lighting',
+    'Athletic man preparing to lift an Olympic barbell inside a dark strength training gym',
   highlights: [
     {
-      label: 'Training Zones',
+      label: 'Training Spaces',
       value: 'Strength • Turf • Cardio',
     },
     {
-      label: 'Coaching Model',
-      value: 'Guided & Open Floor',
+      label: 'Coaching Options',
+      value: '1-on-1 & Group Sessions',
     },
     {
-      label: 'Location Scope',
-      value: 'Guntur, AP (Concept)',
+      label: 'Training Levels',
+      value: 'Beginner to Advanced',
     },
   ],
 }
 
 export const ABOUT_DATA = {
-  eyebrow: '01 / About The Concept',
-  title: 'A Focused Environment for',
-  accentWord: 'Consistent Training',
+  eyebrow: '01 / About The Studio',
+  title: 'Built Around Purposeful',
+  accentWord: 'Daily Movement',
   description:
-    'A disciplined, clutter-free concept for Fitlife Gym Guntur pairing purposeful training zones with clear coaching pathways.',
-  image: aboutTurfImg,
+    'Designed for focused training without distractions—combining quality equipment, guided coaching, and structured spaces for every fitness level.',
+  image: aboutCoachingImg,
   imageAlt:
-    'Functional turf conditioning zone with push sled, kettlebell racks, and dark charcoal walls',
+    'Personal trainer guiding an adult client through a kettlebell squat in a modern dark gym',
+  mediaTag: '1-on-1 & Functional Training',
   pillars: [
     {
       id: 'zoned-floor',
-      title: 'Purpose-Built Zones',
+      title: 'Purpose-Built Training Floor',
       detail:
-        'Dedicated areas for Olympic barbells, machine hypertrophy, turf sleds, and mobility work.',
+        'Dedicated zones for free weights, functional turf conditioning, cardio endurance, and mobility work.',
     },
     {
-      id: 'form-first',
-      title: 'Technique-First Coaching',
+      id: 'coaching-clarity',
+      title: 'Technique-First Guidance',
       detail:
-        'Sample programming centered on clean movement mechanics and steady weekly progression.',
+        'Programming focused on clean movement mechanics, progressive strength, and sustainable habits.',
     },
     {
-      id: 'all-levels',
-      title: 'Accessible Onboarding',
+      id: 'inclusive-pace',
+      title: 'Adaptable for Every Level',
       detail:
-        'Structured orientation concepts to help beginners build confidence on the floor.',
+        'Scalable training pathways that support newcomers building foundations and experienced athletes pushing performance.',
     },
   ],
   zoneSpecs: [
     { code: 'ZONE 01', name: 'Free Weights & Power Racks', focus: 'Barbell Strength' },
-    { code: 'ZONE 02', name: 'Sled Turf & Functional Rig', focus: 'Athletic Conditioning' },
-    { code: 'ZONE 03', name: 'Cardio & Ergometer Bay', focus: 'Aerobic Capacity' },
-    { code: 'ZONE 04', name: 'Mobility & Stretch Deck', focus: 'Joint Recovery' },
+    { code: 'ZONE 02', name: 'Turf & Functional Rig', focus: 'Athletic Conditioning' },
+    { code: 'ZONE 03', name: 'Cardio & Ergometer Bay', focus: 'Endurance Capacity' },
+    { code: 'ZONE 04', name: 'Mobility & Recovery Area', focus: 'Joint Health' },
   ],
 }
 
 export const PROGRAMS_DATA = [
   {
-    id: 'strength-hypertrophy',
+    id: 'strength-conditioning',
     code: 'PRG-01',
-    title: 'Strength & Hypertrophy',
+    title: 'Strength & Conditioning',
     tag: 'Sample Program',
-    level: 'Beginner to Advanced',
-    schedule: '4–5 Days / Week (Sample)',
+    level: 'All Levels (Scalable)',
+    schedule: '4–5 Sessions / Week (Sample)',
     summary:
-      'Structured compound barbell and selectorized machine blocks focused on progressive strength and balanced muscular development.',
-    focusPoints: ['Compound Lifts', 'Progressive Tracking', 'Accessory Balance'],
+      'Progressive barbell, dumbbell, and resistance training designed to build lean muscle, joint stability, and total-body force.',
+    focusPoints: ['Compound Lifts', 'Progressive Load', 'Core Stability'],
     icon: 'Dumbbell',
   },
   {
-    id: 'metabolic-hiit',
+    id: 'personal-training',
     code: 'PRG-02',
-    title: 'Metabolic Conditioning',
+    title: 'Personal Training',
     tag: 'Sample Program',
-    level: 'All Fitness Levels',
+    level: 'Tailored 1-on-1',
+    schedule: 'By Appointment (Sample)',
+    summary:
+      'Individualized coaching built around your schedule, movement history, and performance goals with direct technique feedback.',
+    focusPoints: ['Custom Programming', 'Form Coaching', 'Progress Check-Ins'],
+    icon: 'UserCheck',
+  },
+  {
+    id: 'hiit-functional',
+    code: 'PRG-03',
+    title: 'HIIT & Functional Fitness',
+    tag: 'Sample Program',
+    level: 'Beginner to Advanced',
     schedule: '45-Min Circuits (Sample)',
     summary:
-      'High-energy turf intervals combining sled pushes, kettlebell complexes, and ergometer sprints scaled to individual pacing.',
-    focusPoints: ['Sled & Turf Work', 'Heart-Rate Pacing', 'Stamina Building'],
+      'High-intensity turf intervals pairing kettlebells, sleds, and athletic movement patterns to boost agility and work capacity.',
+    focusPoints: ['Turf Intervals', 'Metabolic Output', 'Athletic Mobility'],
     icon: 'Flame',
   },
   {
-    id: 'functional-athletic',
-    code: 'PRG-03',
-    title: 'Functional Movement',
-    tag: 'Sample Program',
-    level: 'Foundational',
-    schedule: '3 Days / Week (Sample)',
-    summary:
-      'Core stability, unilateral balance, and rotational strength designed to improve everyday movement quality and posture.',
-    focusPoints: ['Core Bracing', 'Unilateral Control', 'Postural Health'],
-    icon: 'Activity',
-  },
-  {
-    id: 'mobility-recovery',
+    id: 'cardio-endurance',
     code: 'PRG-04',
-    title: 'Mobility & Recovery Flow',
+    title: 'Cardio & Endurance',
     tag: 'Sample Program',
     level: 'Open Access',
-    schedule: 'Guided Cool-Downs (Sample)',
+    schedule: 'Flexible Pacing (Sample)',
     summary:
-      'Targeted hip, thoracic, and shoulder mobility sessions paired with controlled breathing to support long-term training consistency.',
-    focusPoints: ['Range of Motion', 'Active Decompression', 'Injury Prevention'],
+      'Structured aerobic and anaerobic conditioning blocks using curved treadmills, rowers, and air bikes to strengthen stamina.',
+    focusPoints: ['Heart-Rate Zones', 'Pacing Control', 'Aerobic Base'],
     icon: 'HeartPulse',
+  },
+  {
+    id: 'group-fitness',
+    code: 'PRG-05',
+    title: 'Group Fitness',
+    tag: 'Sample Program',
+    level: 'Community Sessions',
+    schedule: 'Daily Class Blocks (Sample)',
+    summary:
+      'Coach-led small-group workouts combining conditioning drills and strength circuits in an energizing team environment.',
+    focusPoints: ['Coach-Led Energy', 'Team Accountability', 'Full-Body Drills'],
+    icon: 'Users',
   },
 ]
 
 export const TRAINERS_DATA = [
   {
-    id: 'coach-strength',
-    badge: 'Demo Content • Sample',
-    name: 'Sample Profile 01',
-    role: 'Strength & Barbell Mechanics (Sample Role)',
-    specialty: 'Sample Focus: Compound Lifts',
-    bio: 'Illustrative placeholder profile for strength coaching—representing form guidance on foundational lifts. No real staff names or qualifications are claimed.',
-    credentials: ['Demo Placeholder: Movement Mechanics', 'Demo Placeholder: Beginner Onboarding'],
+    id: 'trainer-01',
+    badge: 'Sample Profile • Demo Content',
+    name: 'Sample Coach 01',
+    role: 'Strength & Conditioning Coach',
+    specialty: 'Barbell Mechanics • Progressive Strength',
+    image: trainer1Img,
+    imageAlt: 'Portrait of a male strength and conditioning coach in a dark modern gym',
+    bio: 'Sample biography placeholder: focuses on foundational barbell technique, balanced strength programming, and steady weekly progression.',
+    credentials: [
+      'Sample Credential Placeholder (Verify Before Launch)',
+      'Specialization: Strength & Hypertrophy Basics',
+    ],
   },
   {
-    id: 'coach-conditioning',
-    badge: 'Demo Content • Sample',
-    name: 'Sample Profile 02',
-    role: 'Conditioning & Turf Specialist (Sample Role)',
-    specialty: 'Sample Focus: Metabolic Circuits',
-    bio: 'Illustrative placeholder profile for conditioning coaching—representing scaled turf and interval sessions. Actual trainer details must be verified with the gym.',
-    credentials: ['Demo Placeholder: Turf & Erg Pacing', 'Demo Placeholder: Stamina Blocks'],
+    id: 'trainer-02',
+    badge: 'Sample Profile • Demo Content',
+    name: 'Sample Coach 02',
+    role: 'HIIT & Group Fitness Coach',
+    specialty: 'Functional Circuits • Endurance Pacing',
+    image: trainer2Img,
+    imageAlt: 'Portrait of a female conditioning and group fitness coach in a dark gym studio',
+    bio: 'Sample biography placeholder: leads high-energy group conditioning sessions with scalable intensity options for diverse fitness levels.',
+    credentials: [
+      'Sample Credential Placeholder (Verify Before Launch)',
+      'Specialization: Group Conditioning & Turf Drills',
+    ],
   },
   {
-    id: 'coach-mobility',
-    badge: 'Demo Content • Sample',
-    name: 'Sample Profile 03',
-    role: 'Functional & Mobility Coach (Sample Role)',
-    specialty: 'Sample Focus: Joint Mobility',
-    bio: 'Illustrative placeholder profile for mobility coaching—representing movement warm-ups and recovery routines for demonstration purposes only.',
-    credentials: ['Demo Placeholder: Mobility Screening', 'Demo Placeholder: Core Stability'],
+    id: 'trainer-03',
+    badge: 'Sample Profile • Demo Content',
+    name: 'Sample Coach 03',
+    role: 'Personal Trainer & Mobility Specialist',
+    specialty: '1-on-1 Coaching • Movement Quality',
+    image: trainer3Img,
+    imageAlt: 'Portrait of a male personal trainer and mobility coach inside a functional fitness gym',
+    bio: 'Sample biography placeholder: guides clients through movement assessments, joint mobility warm-ups, and consistent habit-building.',
+    credentials: [
+      'Sample Credential Placeholder (Verify Before Launch)',
+      'Specialization: Onboarding & Mobility Flow',
+    ],
   },
 ]
 
 export const MEMBERSHIP_DATA = [
   {
-    id: 'foundation',
-    tier: 'Sample Tier 01',
-    name: 'Foundation Access',
-    priceStatus: 'Pricing Confirmed at Club',
+    id: 'starter',
+    tier: 'Plan 01 • Placeholder',
+    name: 'Starter',
+    pricePlaceholder: 'Editable Price Placeholder',
+    priceNote: 'Replace with verified monthly or annual rate in gymData.js',
     summary:
-      'Illustrative entry-level plan outline for independent training floor and cardio bay access.',
+      'Editable entry-level membership outline suited for independent open-floor and cardio training.',
     featured: false,
     features: [
-      'Illustrative: Open gym & free-weight floor',
-      'Illustrative: Cardio & ergometer bay access',
-      'Illustrative: Basic floor orientation',
-      'Terms & fees verified directly with club',
+      'Placeholder: Open strength & free-weight floor access',
+      'Placeholder: Cardio & endurance equipment bay',
+      'Placeholder: Initial equipment orientation option',
+      'Edit inclusions & club terms in gymData.js',
     ],
-    ctaLabel: 'Enquire About Tier 01',
+    ctaLabel: 'Enquire About Starter',
   },
   {
-    id: 'all-zone',
-    tier: 'Sample Tier 02',
-    name: 'All-Zone Performance',
-    priceStatus: 'Pricing Confirmed at Club',
+    id: 'performance',
+    tier: 'Plan 02 • Placeholder',
+    name: 'Performance',
+    pricePlaceholder: 'Editable Price Placeholder',
+    priceNote: 'Replace with verified monthly or annual rate in gymData.js',
     summary:
-      'Illustrative multi-zone plan outline combining open floor access with scheduled conditioning blocks.',
+      'Editable all-access membership outline combining open floor training with scheduled group conditioning sessions.',
     featured: true,
     features: [
-      'Illustrative: Full floor & equipment access',
-      'Illustrative: Turf & group conditioning blocks',
-      'Illustrative: Mobility deck access',
-      'Terms & fees verified directly with club',
+      'Placeholder: Full floor, turf & cardio access',
+      'Placeholder: Scheduled group fitness & HIIT classes',
+      'Placeholder: Mobility & recovery zone access',
+      'Edit inclusions & club terms in gymData.js',
     ],
-    ctaLabel: 'Enquire About Tier 02',
+    ctaLabel: 'Enquire About Performance',
   },
   {
-    id: 'coaching-plus',
-    tier: 'Sample Tier 03',
-    name: 'Guided Coaching Plan',
-    priceStatus: 'Custom Quote at Club',
+    id: 'elite',
+    tier: 'Plan 03 • Placeholder',
+    name: 'Elite',
+    pricePlaceholder: 'Editable Price Placeholder',
+    priceNote: 'Replace with verified coaching tier rate in gymData.js',
     summary:
-      'Illustrative coaching-focused outline for structured weekly check-ins and personalized form feedback.',
+      'Editable coaching-focused membership outline built for tailored programming and regular 1-on-1 check-ins.',
     featured: false,
     features: [
-      'Illustrative: Structured coach check-ins',
-      'Illustrative: Custom training roadmap',
-      'Illustrative: Technique review sessions',
-      'Terms & fees verified directly with club',
+      'Placeholder: Everything in Performance tier',
+      'Placeholder: Dedicated personal training sessions',
+      'Placeholder: Customized weekly training roadmap',
+      'Edit inclusions & club terms in gymData.js',
     ],
-    ctaLabel: 'Enquire About Tier 03',
+    ctaLabel: 'Enquire About Elite',
   },
 ]
 
 export const GALLERY_ITEMS = [
   {
-    id: 'gal-hero',
-    category: 'Strength Floor',
-    title: 'Main Power Rack Bay',
-    caption: 'Concept visual — Matte black racks & calibrated plates',
-    image: heroGymImg,
+    id: 'gal-strength',
+    category: 'Strength',
+    title: 'Strength & Barbell Zone',
+    caption: 'Power racks, calibrated plates, and dedicated lifting platforms',
+    image: heroAthleteImg,
+    alt: 'Athlete setting up for a barbell deadlift beside a black power rack',
     span: 'wide',
   },
   {
-    id: 'gal-turf',
-    category: 'Conditioning',
-    title: 'Functional Turf Lane',
-    caption: 'Concept visual — Sled track, kettlebells & battle ropes',
-    image: aboutTurfImg,
+    id: 'gal-personal',
+    category: 'Personal Training',
+    title: '1-on-1 Coaching Floor',
+    caption: 'Hands-on form feedback and guided functional movement sessions',
+    image: aboutCoachingImg,
+    alt: 'Personal trainer coaching an adult woman performing a kettlebell squat',
     span: 'standard',
   },
   {
     id: 'gal-cardio',
-    category: 'Cardio & HIIT',
-    title: 'Ergometer & Air Bike Studio',
-    caption: 'Concept visual — Rowers & assault bikes in moody lighting',
-    image: galleryCardioImg,
+    category: 'Cardio',
+    title: 'Cardio & Endurance Studio',
+    caption: 'Curved treadmills and conditioning bays for stamina training',
+    image: galleryCardioAthleteImg,
+    alt: 'Female athlete running on a curved manual treadmill in a dark cardio studio',
     span: 'standard',
   },
   {
-    id: 'gal-barbell',
-    category: 'Free Weights',
-    title: 'Olympic Lifting Zone',
-    caption: 'Concept visual — Knurled steel & chalk station',
-    image: galleryStrengthImg,
+    id: 'gal-group',
+    category: 'Group Fitness',
+    title: 'Group Conditioning Turf',
+    caption: 'Coach-led battle rope and functional turf team sessions',
+    image: galleryGroupImg,
+    alt: 'Small group of adult athletes performing battle rope intervals on dark gym turf',
     span: 'wide',
   },
 ]
 
-export const CONTACT_PLACEHOLDERS = [
+export const CONTACT_INFO = [
   {
-    label: 'Location (Placeholder)',
-    value: 'Guntur, Andhra Pradesh',
-    note: 'Demo placeholder — exact street address is omitted in this independent concept.',
+    label: 'Studio Address (Placeholder)',
+    value: 'City / Street Address Placeholder',
+    note: 'Editable placeholder — configure your verified studio location in src/data/gymData.js.',
     icon: 'MapPin',
   },
   {
     label: 'Phone & Email (Placeholder)',
-    value: 'Verify via Official Channels',
-    note: 'Demo placeholder — no phone number or email address is invented here.',
+    value: 'Contact Details Not Configured',
+    note: 'Editable placeholder — add your official studio phone and email in src/data/gymData.js.',
     icon: 'PhoneCall',
   },
   {
-    label: 'Club Timings (Placeholder)',
-    value: 'Hours Not Listed',
-    note: 'Demo placeholder — confirm operating hours and batch schedules directly with the gym.',
+    label: 'Opening Hours (Placeholder)',
+    value: 'Schedule Placeholder',
+    note: 'Editable placeholder — add verified weekday and weekend operating hours here.',
     icon: 'Clock',
   },
 ]

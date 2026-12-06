@@ -1,0 +1,214 @@
+.hero-3d {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-3d__viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(430px, 56vh, 600px);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-medium);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(163, 255, 18, 0.08), transparent 60%),
+    #080a0c;
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.hero-3d__canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.hero-3d__canvas:active {
+  cursor: grabbing;
+}
+
+.hero-3d__placeholder {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mix-blend-mode: screen;
+}
+
+.hero-3d__placeholder-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 24%;
+  opacity: 0.72;
+  filter: contrast(1.06);
+}
+
+.hero-3d__placeholder-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 55% 42%, transparent 32%, rgba(8, 10, 12, 0.85) 88%),
+    linear-gradient(180deg, rgba(8, 10, 12, 0.35) 0%, transparent 25%, rgba(8, 10, 12, 0.9) 100%);
+}
+
+.hero-3d__fallback-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 25%;
+}
+
+.hero-3d__hud-top {
+  position: absolute;
+  top: 0.95rem;
+  left: 0.95rem;
+  right: 0.95rem;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.hero-3d__status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.82rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(8, 10, 12, 0.84);
+  border: 1px solid var(--accent-lime-border);
+  color: var(--accent-lime);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(10px);
+  max-width: 100%;
+}
+
+.hero-3d__status-pill svg {
+  flex-shrink: 0;
+}
+
+.hero-3d__hud-bottom {
+  position: absolute;
+  left: 0.95rem;
+  right: 0.95rem;
+  bottom: 0.95rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-lg);
+  background-color: rgba(10, 12, 15, 0.78);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+}
+
+.hero-3d__control-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.hero-3d__chip {
+  padding: 0.36rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.hero-3d__chip:hover {
+  border-color: var(--accent-lime-border);
+  color: var(--text-primary);
+}
+
+.hero-3d__chip--active {
+  background-color: var(--accent-lime);
+  border-color: var(--accent-lime);
+  color: var(--text-on-accent);
+  font-weight: 600;
+}
+
+.hero-3d__camera-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hero-3d__camera-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.hero-3d__camera-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.hero-3d__mini-btn {
+  padding: 0.26rem 0.58rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.hero-3d__mini-btn:hover {
+  border-color: var(--accent-lime-border);
+  color: var(--text-primary);
+}
+
+.hero-3d__mini-btn--active {
+  border-color: var(--accent-lime-border);
+  background-color: var(--accent-lime-dim);
+  color: var(--accent-lime);
+}
+
+.hero-3d__mini-btn--icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.26rem 0.42rem;
+}
+
+@media (max-width: 640px) {
+  .hero-3d__viewport {
+    height: 390px;
+  }
+
+  .hero-3d__status-pill {
+    font-size: 0.64rem;
+  }
+}

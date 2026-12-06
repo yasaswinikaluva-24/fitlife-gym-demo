@@ -1,107 +1,169 @@
-# ELEVATE FITNESS — Modern Gym & Fitness Studio Website Template
 
-> **Template Notice:** This project is a generic, reusable frontend website template built for portfolio presentation and client customization. **ELEVATE FITNESS** is a temporary sample brand name, and all trainer profiles, membership tiers, and contact details are clearly labeled placeholder content until replaced with verified business information.
+# ELEVATE FITNESS
+### A Modern 3D Interactive Fitness Website
+
+A premium, responsive gym website featuring an interactive 3D fitness experience, modern design, smooth animations, and an engaging user interface.
+
+<p align="center">
+  <a href="https://fitlife-gym-demo.vercel.app/">Live Demo</a> •
+  <a href="https://github.com/yasaswinikaluva-24/fitlife-gym-demo">GitHub Repository</a>
+</p>
 
 ---
 
-## Project Overview
+## About the Project
 
-**ELEVATE FITNESS** is a responsive single-page gym and fitness studio template built with **React** and **Vite**. Designed with a matte black and charcoal surface hierarchy accented by refined neon lime-green highlights, the template separates visual layout from business data so agencies or developers can quickly rebrand and launch websites for different fitness studios.
+**ELEVATE FITNESS** is a modern gym website template designed to deliver an engaging digital experience for fitness brands and training centers.
 
-All brand identity, program tracks, coaching profiles, membership outlines, gallery items, and contact placeholders are centralized in [`src/data/gymData.js`](src/data/gymData.js).
+It combines a premium dark interface, neon-lime accents, responsive layouts, and an interactive 3D fitness hero experience.
 
----
+The project focuses on visual quality, usability, and reusable frontend components.
 
 ## Features
 
-- **Centralized Rebranding & Content Config**: Single source of truth in `src/data/gymData.js` (`BRAND_CONFIG`, `HERO_DATA`, `ABOUT_DATA`, `PROGRAMS_DATA`, `TRAINERS_DATA`, `MEMBERSHIP_DATA`, `GALLERY_ITEMS`, `CONTACT_INFO`).
-- **Complete Landing Page Architecture**:
-  - **Navigation & Mobile Drawer**: Sticky glass header with desktop links, mobile hamburger drawer, and `Escape`-key dismissal.
-  - **Hero Section (Interactive 3D Stage)**: Split-column hero featuring headline/CTAs alongside a lazy-loaded Three.js / React Three Fiber 3D studio stage (`OrbitControls`, studio lighting, shadows, particles, animation state switcher, WebGL fallback, and `public/models/athlete.glb` GLTF/GLB athlete loader with a clearly labeled editorial placeholder until a rigged model is provided).
-  - **About Section**: Studio philosophy pillars paired with a 4-zone facility overview grid.
-  - **Fitness Programs**: Responsive 5-card grid (`Strength & Conditioning`, `Personal Training`, `HIIT & Functional Fitness`, `Cardio & Endurance`, `Group Fitness`).
-  - **Trainers**: Sample coaching profile cards with editorial photography and explicit demo-content labels.
-  - **Membership Plans**: Editable `Starter`, `Performance`, and `Elite` tier outlines (no invented pricing) wired to pre-fill and scroll smoothly to the enquiry form.
-  - **Interactive Gallery**: Category filter tabs and an accessible click-to-zoom lightbox modal.
-  - **Validated Enquiry Form**: Client-side validation with accessible inline errors and a clear frontend-only demo disclosure (no fake backend delivery claims).
-- **Accessibility & Performance**: Semantic landmarks, keyboard focus indicators, `prefers-reduced-motion` support, SEO metadata + SVG favicon, and WebP-optimized image assets (`~388 KB` total source image weight).
+- Interactive 3D fitness hero experience.
+- Animated 3D athlete presentation.
+- Premium dark theme with neon-lime accents.
+- Responsive desktop, tablet, and mobile layouts.
+- Smooth scroll-reveal animations.
+- Mobile-friendly navigation.
+- Fitness programs and training information.
+- Trainer profile section.
+- Membership plan presentation.
+- Fitness gallery.
+- Contact form with frontend validation.
+- Reduced-motion support and WebGL fallback.
+
+## Tech Stack
+
+The project uses the following technologies and libraries:
+
+- React
+- JavaScript
+- Vite
+- Three.js
+- React Three Fiber
+- React Three Drei
+- CSS3
+- Git and GitHub
+- Vercel
+
+## Project Structure
+
+```text
+fitlife-gym-demo/
+├── public/
+├── src/
+│   ├── assets/
+│   │   └── images/
+│   ├── components/
+│   │   ├── 3d/
+│   │   ├── common/
+│   │   ├── layout/
+│   │   └── sections/
+│   ├── data/
+│   ├── styles/
+│   ├── utils/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/yasaswinikaluva-24/fitlife-gym-demo.git
+```
+
+Navigate to the project:
+
+```bash
+cd fitlife-gym-demo
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite in your browser.
+
+## Production Build
+
+Create an optimized production build:
+
+```bash
+npm run build
+```
+
+Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Customization
+
+Developers can customize the template by updating:
+
+- Brand identity and content.
+- Theme colors and typography.
+- Hero section content.
+- Fitness programs.
+- Trainer information.
+- Membership plans.
+- Gallery images.
+- Contact information.
+
+Check the `src/data/` directory and relevant component files for editable content.
+
+## Deployment
+
+The project is deployed using Vercel.
+
+**Live Website:**  
+https://fitlife-gym-demo.vercel.app
+
+**GitHub Repository:**  
+https://github.com/yasaswinikaluva-24/fitlife-gym-demo
+
+When the Vercel Git integration is connected to the repository, pushing changes to the `main` branch automatically triggers a new deployment.
+
+## Important Notes
+
+- Trainer profiles and membership information are sample content and should be customized before real-world use.
+- The contact form currently provides frontend validation only. It does not deliver messages to an email address or backend.
+- 3D rendering performance depends on device capabilities and browser WebGL support.
+- A compatible browser and graphics hardware are recommended for the full 3D experience.
+
+## License
+
+No open-source license has been specified for this repository. Please contact the repository owner for permission before reusing or distributing the project.
 
 ---
 
-## Technology Stack
-
-- **Framework**: React 19
-- **3D Engine**: Three.js (`three`), React Three Fiber (`@react-three/fiber`), Drei (`@react-three/drei`)
-- **Build Tool**: Vite 8
-- **Icons**: Lucide React (`lucide-react`)
-- **Styling**: Modular component-level CSS + CSS custom properties (`src/styles/tokens.css`)
-- **Typography**: `Space Grotesk` (Display), `Inter` (Body), `JetBrains Mono` (Labels & Tags) via Google Fonts
-
----
-
-## Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <your-repository-url>
-   cd <repository-folder>
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
----
-
-## Development Commands
-
-| Command | Description |
-| :--- | :--- |
-| `npm run dev` | Starts the Vite development server with hot module replacement (HMR) |
-| `npm run build` | Builds the optimized production bundle into `dist/` |
-| `npm run preview` | Serves the production `dist/` build locally for final verification |
-| `npm run lint` | Runs `oxlint` across the codebase |
-
----
-
-## Customization Instructions
-
-1. **Brand Identity & Copy**: Edit `BRAND_CONFIG`, `HERO_DATA`, `HERO_3D_CONFIG`, and `ABOUT_DATA` in [`src/data/gymData.js`](src/data/gymData.js) to update the gym name, tagline, SEO/banner text, 3D model path, and studio overview.
-2. **3D Athlete Model (GLB / GLTF)**: Place an optimized rigged fitness athlete model at `public/models/athlete.glb` (or update `HERO_3D_CONFIG.modelUrl`) to replace the editorial athlete placeholder with the animated 3D character (`Idle`, `Posture`, and `Workout` clips configured in `HERO_3D_CONFIG.animationStates`).
-2. **Programs, Trainers & Memberships**:
-   - Update `PROGRAMS_DATA` with your client's actual classes and schedules.
-   - Replace `TRAINERS_DATA` sample profiles with verified coach names, portraits, bios, and certifications.
-   - Replace `MEMBERSHIP_DATA` placeholder labels (`Starter`, `Performance`, `Elite`) with official pricing, billing cycles, and club terms.
-3. **Contact Info & Backend Integration**:
-   - Replace `CONTACT_INFO` placeholders in [`src/data/gymData.js`](src/data/gymData.js) with verified street address, phone, email, and hours.
-   - Connect the form handler in [`src/components/sections/Contact.jsx`](src/components/sections/Contact.jsx) to your backend API, email service, or form provider (e.g., Formspree / Resend / custom REST endpoint), and remove or hide `DemoBanner` in [`src/App.jsx`](src/App.jsx) once live.
-4. **Theme Colors & Fonts**: Customize CSS variables (`--bg-primary`, `--bg-surface`, `--accent-lime`, `--font-display`, etc.) in [`src/styles/tokens.css`](src/styles/tokens.css), and update `<title>` and `<meta>` tags in [`index.html`](index.html).
-
----
-
-## Deployment Instructions
-
-This template compiles into a static single-page application in `dist/`:
-
-1. Run the production build:
-   ```bash
-   npm run build
-   ```
-2. Deploy the generated `dist/` folder to any static hosting provider:
-   - **Vercel / Netlify / Cloudflare Pages**: Connect your repository, set the build command to `npm run build`, and set the output directory to `dist`.
-   - **GitHub Pages**: If deploying to a repository subpath (`https://<user>.github.io/<repo>/`), set `base: '/<repo>/'` in `vite.config.js` before building.
-
----
-
-## Image Assets & Usage Rights
-
-- All photographs in `src/assets/images/` (`*.webp`) are original AI-generated editorial fitness images created specifically for this template demonstration, containing no third-party watermarks or brand logos.
-- For commercial client deployments, you may retain these demonstration assets or swap them with the client's own photography or properly licensed stock media in `src/assets/images/`.
-
----
-
-## Current Limitations
-
-- **Frontend Only**: The enquiry form validates locally in the browser and does not send emails or persist submissions until connected to a backend service.
-- **Placeholder Business Data**: Trainer profiles, membership pricing labels, and studio contact fields are intentional sample placeholders and must be replaced with verified club information before production launch.
+<p align="center">
+  **ELEVATE FITNESS**  
+  Train Strong. Live Better.
+</p>

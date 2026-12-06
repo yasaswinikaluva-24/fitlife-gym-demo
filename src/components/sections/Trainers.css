@@ -1,0 +1,148 @@
+.trainers__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.trainer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.trainer-card:hover {
+  border-color: var(--accent-lime-border);
+  transform: translateY(-4px);
+}
+
+.trainer-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.trainer-card__avatar {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    135deg,
+    rgba(163, 255, 18, 0.16),
+    rgba(255, 255, 255, 0.03)
+  );
+  border: 1px solid var(--accent-lime-border);
+  display: grid;
+  place-items: center;
+  color: var(--accent-lime);
+}
+
+.trainer-card__index {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  padding: 0.12rem 0.42rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-lime);
+  color: var(--text-on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.trainer-card__badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.trainer-card__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.trainer-card__name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.trainer-card__role {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.trainer-card__specialty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-lime);
+}
+
+.trainer-card__bio {
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.trainer-card__creds {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.trainer-card__cred {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.trainer-card__cred svg {
+  color: var(--accent-lime);
+  flex-shrink: 0;
+}
+
+@media (max-width: 980px) {
+  .trainers__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trainer-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .trainers__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-card:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}

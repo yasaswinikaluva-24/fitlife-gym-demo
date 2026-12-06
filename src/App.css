@@ -1,0 +1,12 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(163, 255, 18, 0.06), transparent 36%),
+    var(--bg-primary);
+}
+
+.app-main {
+  flex: 1;
+}

@@ -1,0 +1,46 @@
+:root {
+  /* Core Dark Palette */
+  --bg-primary: #070809;
+  --bg-secondary: #0e1012;
+  --bg-surface: #14171a;
+  --bg-surface-elevated: #1b1f24;
+  --bg-glass: rgba(14, 16, 18, 0.78);
+
+  /* Neon Lime-Green Accents */
+  --accent-lime: #a3ff12;
+  --accent-lime-bright: #b8ff3c;
+  --accent-lime-dim: rgba(163, 255, 18, 0.14);
+  --accent-lime-border: rgba(163, 255, 18, 0.35);
+  --accent-lime-glow: 0 0 28px rgba(163, 255, 18, 0.25);
+
+  /* Text Hierarchy */
+  --text-primary: #f5f7fa;
+  --text-secondary: #a8b0ba;
+  --text-muted: #707884;
+  --text-on-accent: #070809;
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1240px;
+  --section-py: clamp(4.5rem, 8vw, 7.5rem);
+  --nav-height: 76px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-med: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
